@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, release-please--branches--main]
+    branches: ["**"]
     paths-ignore:
       - "**.md"
       - "**.png"
@@ -27,4 +27,4 @@ permissions:
 
 jobs:
   linux:
-    uses: SatoshiAndKin/ypricemagic-server/.github/workflows/ci-reviewed-linux.yml@277c522024de60c08d00726ec8240bb609ee98b6
+    uses: ./.github/workflows/ci-reviewed-linux.yml

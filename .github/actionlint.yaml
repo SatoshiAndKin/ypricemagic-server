@@ -2,3 +2,5 @@ self-hosted-runner:
   labels:
     - ski-kvm-public-build
     - ski-kvm-public-pr
+    - ski-kvm-public-tests
+    - ski-kvm-public-tests-large
