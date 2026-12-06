@@ -22,7 +22,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: SatoshiAndKin/ypricemagic-server/.github/workflows/update-ypricemagic-reviewed-linux.yml@3c98b48e062507d919ac2d5c4ed925d4407ea8ea
+    uses: SatoshiAndKin/ypricemagic-server/.github/workflows/update-ypricemagic-reviewed-linux.yml@72c946d285140e8f931f35490e3337a4f526f443
     with:
       publish: ${{ inputs.publish || false }}
     secrets:
