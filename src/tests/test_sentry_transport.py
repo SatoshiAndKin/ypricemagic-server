@@ -19,15 +19,16 @@ import sentry_sdk
 
 from src.sentry_transport import SentryHttpsTransport
 
-with sentry_sdk.init(
+sentry_sdk.init(
     dsn=sys.argv[1],
     ca_certs=os.environ.get("TEST_SENTRY_CA"),
     transport=SentryHttpsTransport,
     default_integrations=False,
     send_client_reports=False,
     shutdown_timeout=5,
-):
-    sentry_sdk.capture_message("local transport probe")
+)
+sentry_sdk.capture_message("local transport probe")
+sentry_sdk.get_client().close()
 """
 
 

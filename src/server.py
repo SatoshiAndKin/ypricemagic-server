@@ -405,7 +405,14 @@ def _init_sentry() -> None:
             transport=SentryHttpsTransport,
             environment=os.environ.get("SENTRY_ENVIRONMENT", "production"),
             traces_sample_rate=float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", "0.1")),
-            send_default_pii=False,
+            data_collection={
+                "user_info": False,
+                "http_bodies": [],
+                "http_headers": {"request": {"mode": "off"}},
+                "cookies": {"mode": "off"},
+                "url_query_params": {"mode": "off"},
+                "stack_frame_variables": False,
+            },
             disabled_integrations=[ThreadingIntegration()],
         )
         logger.info("sentry_initialized")
