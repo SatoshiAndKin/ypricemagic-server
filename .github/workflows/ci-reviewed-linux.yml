@@ -63,7 +63,7 @@ jobs:
     if: github.repository == 'SatoshiAndKin/ypricemagic-server' && (github.event_name == 'push' || (github.event_name == 'pull_request' && contains(fromJSON('["opened","synchronize","reopened","ready_for_review"]'), github.event.action)))
     runs-on:
       group: ski-ci-public-tests
-      labels: ski-kvm-public-tests-large
+      labels: ski-kvm-public-tests
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
