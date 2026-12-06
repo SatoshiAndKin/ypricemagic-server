@@ -10,13 +10,16 @@ jobs:
   backend-image:
     if: github.repository == 'SatoshiAndKin/ypricemagic-server' && (github.event_name == 'push' || (github.event_name == 'pull_request' && contains(fromJSON('["opened","synchronize","reopened","ready_for_review"]'), github.event.action)))
     runs-on:
-      group: ski-ci-public-linux
-      labels: ski-kvm-public-build
+      group: ski-ci-public-tests
+      labels: ski-kvm-public-tests-large
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Verify event revision
+        working-directory: ${{ github.workspace }}
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: docker/setup-buildx-action@v4
       - name: Resolve Debian package snapshots
         id: apt
@@ -59,13 +62,16 @@ jobs:
   frontend-image:
     if: github.repository == 'SatoshiAndKin/ypricemagic-server' && (github.event_name == 'push' || (github.event_name == 'pull_request' && contains(fromJSON('["opened","synchronize","reopened","ready_for_review"]'), github.event.action)))
     runs-on:
-      group: ski-ci-public-linux
-      labels: ski-kvm-public-build
+      group: ski-ci-public-tests
+      labels: ski-kvm-public-tests-large
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Verify event revision
+        working-directory: ${{ github.workspace }}
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: docker/setup-buildx-action@v4
       - name: Build the shipped frontend image (no publication)
         uses: docker/build-push-action@v7
@@ -92,14 +98,19 @@ jobs:
   frontend:
     if: github.repository == 'SatoshiAndKin/ypricemagic-server' && (github.event_name == 'push' || (github.event_name == 'pull_request' && contains(fromJSON('["opened","synchronize","reopened","ready_for_review"]'), github.event.action)))
     runs-on:
-      group: ski-ci-public-linux
-      labels: ski-kvm-public-pr
+      group: ski-ci-public-tests
+      labels: ski-kvm-public-tests
     timeout-minutes: 10
     defaults:
       run:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify event revision
+        working-directory: ${{ github.workspace }}
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
@@ -120,12 +131,17 @@ jobs:
     if: github.repository == 'SatoshiAndKin/ypricemagic-server' && (github.event_name == 'push' || (github.event_name == 'pull_request' && contains(fromJSON('["opened","synchronize","reopened","ready_for_review"]'), github.event.action)))
     # Immutable Git dependencies make this reproducible on both PRs and pushes.
     runs-on:
-      group: ski-ci-public-linux
-      labels: ski-kvm-public-pr
+      group: ski-ci-public-tests
+      labels: ski-kvm-public-tests
     timeout-minutes: 5
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify event revision
+        working-directory: ${{ github.workspace }}
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
       - uses: astral-sh/setup-uv@v7
         with:
@@ -138,8 +154,8 @@ jobs:
   lint-and-test:
     if: github.repository == 'SatoshiAndKin/ypricemagic-server' && (github.event_name == 'push' || (github.event_name == 'pull_request' && contains(fromJSON('["opened","synchronize","reopened","ready_for_review"]'), github.event.action)))
     runs-on:
-      group: ski-ci-public-linux
-      labels: ski-kvm-public-pr
+      group: ski-ci-public-tests
+      labels: ski-kvm-public-tests
     timeout-minutes: 30
     env:
       # The runner's system Python omits the headers for native wheels.
@@ -149,6 +165,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify event revision
+        working-directory: ${{ github.workspace }}
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
       - name: Restore the Python dependency cache
         id: uv
