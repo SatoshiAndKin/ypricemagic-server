@@ -98,7 +98,6 @@ procedure before starting a legacy writer.
 
 - **Never commit directly to main.** Always create a feature branch, push it, and open a PR.
 - Branch naming: `<type>/<short-description>` (e.g. `fix/release-please-config`, `feat/new-endpoint`, `chore/update-deps`).
-- Use squash merges via `gh pr merge --squash`.
 
 ## Code Conventions
 
