@@ -2276,8 +2276,8 @@ wheels = [
 
 [[package]]
 name = "ypricemagic"
-version = "0.0.1.dev1579"
-source = { git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=ecb7de05d60e64b89e09613170f4bd81ea7ddac0#ecb7de05d60e64b89e09613170f4bd81ea7ddac0" }
+version = "0.0.1.dev1581"
+source = { git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=ed2b5dfcf921eb358dd078672e64af99657a2029#ed2b5dfcf921eb358dd078672e64af99657a2029" }
 dependencies = [
     { name = "aiosqlite" },
     { name = "asyncpg" },
@@ -2359,6 +2359,6 @@ requires-dist = [
     { name = "urllib3", specifier = ">=2.8.0,<3" },
     { name = "uvicorn", extras = ["standard"] },
     { name = "vulture", marker = "extra == 'dev'" },
-    { name = "ypricemagic", git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=ecb7de05d60e64b89e09613170f4bd81ea7ddac0" },
+    { name = "ypricemagic", git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=ed2b5dfcf921eb358dd078672e64af99657a2029" },
 ]
 provides-extras = ["dev"]
