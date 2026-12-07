@@ -37,8 +37,9 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=cache,target=/usr/local/cargo/registry \
     uv sync --locked --no-install-project
 
-# Copy the project and sync
-COPY . /app
+# Copy the project inputs needed by the build and runtime.
+COPY src/ ./src/
+COPY setup-networks.sh ./
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=cache,target=/usr/local/cargo/registry \
     uv sync --locked
