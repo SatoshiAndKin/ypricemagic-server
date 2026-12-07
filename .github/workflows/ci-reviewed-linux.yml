@@ -134,6 +134,9 @@ jobs:
       group: ski-ci-public-tests
       labels: ski-kvm-public-tests
     timeout-minutes: 5
+    env:
+      # The runner's system Python omits the headers for native wheels.
+      UV_MANAGED_PYTHON: "1"
 
     steps:
       - uses: actions/checkout@v7
