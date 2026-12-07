@@ -1,0 +1,50 @@
+name: Restore uv source cache
+description: Reuse compatible source builds across dependency updates
+inputs:
+  scope:
+    description: Prefer caches from this workflow
+    required: true
+  revision:
+    description: Dependency inputs for this cache entry
+    required: true
+outputs:
+  cache-hit:
+    description: Whether the exact cache key was restored
+    value: ${{ steps.cache.outputs.cache-hit }}
+runs:
+  using: composite
+  steps:
+    - name: Identify the build environment
+      id: build
+      shell: bash
+      run: |
+        fingerprint() {
+          cat /etc/os-release &&
+          ldd --version &&
+          cc --version &&
+          rustc --version --verbose &&
+          uv --version &&
+          python3 - <<'PY'
+        import json
+        import tomllib
+
+        with open('pyproject.toml', 'rb') as project:
+            print(json.dumps(tomllib.load(project)['tool']['uv'], sort_keys=True))
+        PY
+        }
+        build=$(fingerprint | sha256sum | cut -d ' ' -f 1)
+        printf 'prefix=ypm-uv-source-v1-%s-%s-py312-%s-\n' "$RUNNER_OS" "$RUNNER_ARCH" "$build" >> "$GITHUB_OUTPUT"
+        cache_dir="$RUNNER_TEMP/ypm-uv-source-cache"
+        printf 'UV_CACHE_DIR=%s\n' "$cache_dir" >> "$GITHUB_ENV"
+        printf 'path=%s\n' "$cache_dir" >> "$GITHUB_OUTPUT"
+
+    - name: Restore cached source builds
+      id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.build.outputs.path }}
+        key: ${{ steps.build.outputs.prefix }}${{ inputs.scope }}-${{ inputs.revision }}
+        # A new lock can reuse source builds from the same environment.
+        restore-keys: |
+          ${{ steps.build.outputs.prefix }}${{ inputs.scope }}-
+          ${{ steps.build.outputs.prefix }}

@@ -97,11 +97,21 @@ jobs:
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
         if: steps.upstream.outputs.candidate != ''
         with:
+          enable-cache: false
           python-version: "3.12"
           version: "0.13.9"
       - name: Set up the pinned Rust toolchain
         if: steps.upstream.outputs.candidate != ''
         uses: dtolnay/rust-toolchain@d5e4d57b030548f435d0befec15ff413a2c60eff # 1.100.0
+      - name: Restore the Python source cache
+        id: uv-cache
+        if: steps.upstream.outputs.candidate != ''
+        uses: ./.github/actions/uv-source-cache
+        env:
+          RUSTUP_TOOLCHAIN: "1.100.0"
+        with:
+          scope: updater
+          revision: ${{ hashFiles('pyproject.toml', 'uv.lock') }}-${{ steps.upstream.outputs.candidate }}
       - name: Resolve and verify the candidate lock
         if: steps.upstream.outputs.candidate != ''
         env:
@@ -114,6 +124,9 @@ jobs:
           uv lock --managed-python --upgrade-package ypricemagic
           uv lock --managed-python --check
           python3 .github/scripts/update-ypricemagic-pin.py check-lock "$CANDIDATE"
+      - name: Keep source builds in the cache
+        if: steps.upstream.outputs.candidate != '' && steps.uv-cache.outputs.cache-hit != 'true'
+        run: uv cache prune --ci
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: steps.upstream.outputs.candidate != '' && (github.event_name == 'schedule' || inputs.publish)
         with:
