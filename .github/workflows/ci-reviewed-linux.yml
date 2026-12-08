@@ -25,7 +25,7 @@ jobs:
         id: apt
         run: bash .github/scripts/debian-apt-snapshot.sh latest
       - name: Build production backend image on native amd64
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64
@@ -74,7 +74,7 @@ jobs:
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: docker/setup-buildx-action@v4
       - name: Build the shipped frontend image (no publication)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./frontend
           platforms: linux/amd64
@@ -134,6 +134,9 @@ jobs:
       group: ski-ci-public-tests
       labels: ski-kvm-public-tests
     timeout-minutes: 5
+    env:
+      # The runner's system Python omits the headers for native wheels.
+      UV_MANAGED_PYTHON: "1"
 
     steps:
       - uses: actions/checkout@v7
@@ -156,7 +159,8 @@ jobs:
     runs-on:
       group: ski-ci-public-tests
       labels: ski-kvm-public-tests
-    timeout-minutes: 30
+    # A cold ypricemagic wheel build can take 28 minutes before tests start.
+    timeout-minutes: 45
     env:
       # The runner's system Python omits the headers for native wheels.
       UV_MANAGED_PYTHON: "1"
