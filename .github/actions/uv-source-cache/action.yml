@@ -18,11 +18,19 @@ runs:
       id: build
       shell: bash
       run: |
+        rust_fingerprint() {
+          if command -v rustc >/dev/null; then
+            rustc --version --verbose
+          else
+            printf '%s\n' 'no rustc installed'
+          fi
+        }
+
         fingerprint() {
           cat /etc/os-release &&
           ldd --version &&
           cc --version &&
-          rustc --version --verbose &&
+          rust_fingerprint &&
           uv --version &&
           python3 - <<'PY'
         import json
