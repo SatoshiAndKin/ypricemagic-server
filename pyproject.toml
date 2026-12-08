@@ -4,7 +4,7 @@ version = "0.14.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@867fee773aac436a1f1dc0ec1642418b8e61e219",
-    "ypricemagic @ git+https://github.com/SatoshiAndKin/ypricemagic.git@ecb7de05d60e64b89e09613170f4bd81ea7ddac0",
+    "ypricemagic @ git+https://github.com/SatoshiAndKin/ypricemagic.git@ed2b5dfcf921eb358dd078672e64af99657a2029",
     "fastapi",
     "uvicorn[standard]",
     "diskcache",
