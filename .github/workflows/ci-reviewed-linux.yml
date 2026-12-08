@@ -175,23 +175,20 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
-      - name: Restore the Python dependency cache
-        id: uv
-        uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@v7
         with:
-          enable-cache: true
+          enable-cache: false
           python-version: "3.12"
-          cache-dependency-glob: |
-            uv.lock
-            pyproject.toml
-          cache-suffix: lint-and-test
+
+      - name: Restore the Python source cache
+        id: uv-cache
+        uses: ./.github/actions/uv-source-cache
+        with:
+          scope: tests
+          revision: ${{ hashFiles('pyproject.toml', 'uv.lock') }}
 
       - name: Install dependencies
-        env:
-          UV_CACHE_HIT: ${{ steps.uv.outputs.cache-hit }}
-        run: |
-          printf 'uv dependency cache hit: %s\n' "$UV_CACHE_HIT"
-          uv sync --locked --extra dev
+        run: uv sync --locked --extra dev
 
       - name: Run ruff lint
         run: uv run --no-sync ruff check .
@@ -207,3 +204,7 @@ jobs:
 
       - name: Run tests with coverage
         run: uv run --no-sync pytest
+
+      - name: Keep source builds in the cache
+        if: steps.uv-cache.outputs.cache-hit != 'true'
+        run: uv cache prune --ci

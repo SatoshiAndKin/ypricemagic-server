@@ -1,6 +1,7 @@
 """Rewrite or verify the exact ypricemagic Git pin without changing any other input."""
 
 import argparse
+import hashlib
 import re
 import sys
 import tomllib
@@ -36,10 +37,12 @@ def update(new: str) -> None:
 
 
 def check_lock(expected: str) -> None:
-    packages = tomllib.loads(LOCK.read_text())["package"]
+    lock_bytes = LOCK.read_bytes()
+    packages = tomllib.loads(lock_bytes.decode("utf-8"))["package"]
     sources = [package["source"] for package in packages if package["name"] == "ypricemagic"]
     if pin() != expected or sources != [{"git": f"{SOURCE}?rev={expected}#{expected}"}]:
         raise SystemExit("ypricemagic manifest and uv.lock did not resolve to the expected Git SHA")
+    sys.stdout.write(f"Verified uv.lock SHA-256 {hashlib.sha256(lock_bytes).hexdigest()}\n")
 
 
 def main() -> None:
