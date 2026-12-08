@@ -1,3 +1,4 @@
+# Cache timing baseline for the validation branch.
 name: Restore uv source cache
 description: Reuse compatible source builds across dependency updates
 inputs:
