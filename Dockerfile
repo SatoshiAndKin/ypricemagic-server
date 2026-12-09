@@ -32,10 +32,12 @@ COPY --from=rust-toolchain /usr/local/rustup /usr/local/rustup
 
 COPY pyproject.toml uv.lock ./
 
-# Install dependencies first (cached layer)
+# Cache the locked native build dependencies before building ypricemagic.
+# This keeps its isolated build from waiting on the concurrent ez-a-sync build.
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=cache,target=/usr/local/cargo/registry \
-    uv sync --locked --no-install-project
+    uv sync --locked --no-install-project --no-install-package ypricemagic \
+    && uv sync --locked --no-install-project
 
 # Copy the project inputs needed by the build and runtime.
 COPY src/ ./src/
