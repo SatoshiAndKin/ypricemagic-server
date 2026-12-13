@@ -14,14 +14,13 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: warm-python-ci-cache-main
-  cancel-in-progress: true
-
 jobs:
   seed:
     # Publish the seed from protected main so independent PRs can restore it.
     if: github.repository == 'SatoshiAndKin/ypricemagic-server' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: warm-python-ci-cache-main
+      cancel-in-progress: true
     runs-on:
       group: ski-ci-public-tests
       labels: ski-kvm-public-tests
