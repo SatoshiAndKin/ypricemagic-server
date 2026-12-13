@@ -188,7 +188,9 @@ jobs:
           revision: ${{ hashFiles('pyproject.toml', 'uv.lock') }}
 
       - name: Install dependencies
-        run: uv sync --locked --extra dev
+        run: |
+          uv sync --locked --extra dev --no-install-project --no-install-package ypricemagic
+          uv sync --locked --extra dev
 
       - name: Run ruff lint
         run: uv run --no-sync ruff check .
