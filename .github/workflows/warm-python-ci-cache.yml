@@ -1,0 +1,42 @@
+name: Warm Python CI cache
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - pyproject.toml
+      - uv.lock
+      - ".github/actions/python-ci-dependencies/**"
+      - ".github/actions/uv-source-cache/**"
+      - ".github/workflows/warm-python-ci-cache.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warm-python-ci-cache-main
+  cancel-in-progress: true
+
+jobs:
+  seed:
+    # Publish the seed from protected main so independent PRs can restore it.
+    if: github.repository == 'SatoshiAndKin/ypricemagic-server' && github.ref == 'refs/heads/main'
+    runs-on:
+      group: ski-ci-public-tests
+      labels: ski-kvm-public-tests
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify event revision
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Seed the Python source cache
+        id: uv-cache
+        uses: ./.github/actions/python-ci-dependencies
+        with:
+          seed-only: "true"
+      - name: Keep source builds in the cache
+        if: steps.uv-cache.outputs.cache-hit != 'true'
+        run: uv cache prune --ci

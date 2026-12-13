@@ -130,6 +130,9 @@ query Service URL.
 ## CI/CD
 
 - **CI** (`ci.yml`): runs on all PRs — ruff lint, ruff format check, mypy, pytest with coverage
+- **Python CI cache** (`warm-python-ci-cache.yml`): seeds locked source builds on main after
+  dependency or cache setup changes. Run it on main if the seed expires. PR validation
+  restores compatible entries and still checks the exact locked dependencies.
 - **Deployment** (`cd.yml`): builds and publishes images and queues production deployment on a merge to `main`. Deployments and Sentry use the build commit; no versioned GitHub release is required.
 - **PR review** (`pr-review.yml`): Trivy security scan + CodeQL analysis on every PR
 - **ypricemagic upstream updates** (`update-ypricemagic.yml`): daily, check the SKI fork
