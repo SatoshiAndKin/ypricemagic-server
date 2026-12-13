@@ -1,5 +1,6 @@
 """Exercise Uvicorn's real process signal handlers and lifespan."""
 
+import asyncio
 import os
 import signal
 import socket
@@ -8,9 +9,32 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
+from unittest.mock import Mock
 
 import httpx
 import pytest
+
+
+async def test_signal_defers_application_shutdown_and_chains_uvicorn(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from src import server
+
+    handlers: dict[signal.Signals, Any] = {}
+    original = Mock()
+    shutdown = Mock()
+    monkeypatch.setattr(signal, "getsignal", lambda sig: original)
+    monkeypatch.setattr(signal, "signal", lambda sig, handler: handlers.__setitem__(sig, handler))
+    monkeypatch.setattr(server, "_signal_shutdown_handler", shutdown)
+    server._install_shutdown_handlers()
+
+    # The handler can run in the middle of an output write or another callback.
+    handlers[signal.SIGTERM](signal.SIGTERM, None)
+    shutdown.assert_not_called()
+    original.assert_called_once_with(signal.SIGTERM, None)
+    await asyncio.sleep(0)
+    shutdown.assert_called_once_with()
 
 
 @pytest.mark.parametrize("phase", ["warmup", "ready"])
