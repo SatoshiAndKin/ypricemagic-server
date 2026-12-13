@@ -377,10 +377,12 @@ def _resume_background_warmup() -> None:
 
 
 def _install_shutdown_handlers() -> dict[signal.Signals, Any]:
+    loop = asyncio.get_running_loop()
     original_handlers = {sig: signal.getsignal(sig) for sig in (signal.SIGTERM, signal.SIGINT)}
 
     def shutdown_handler(sig: int, frame: Any) -> None:
-        _signal_shutdown_handler()
+        # A Python signal can interrupt logging or event-loop state changes.
+        loop.call_soon_threadsafe(_signal_shutdown_handler)
         original = original_handlers[signal.Signals(sig)]
         if callable(original):
             original(sig, frame)
