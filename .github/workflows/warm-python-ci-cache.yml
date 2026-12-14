@@ -43,6 +43,8 @@ jobs:
         id: uv-cache
         uses: ./.github/actions/uv-source-cache
         with:
+          # Rebuild from shallow sources. The full-history archive cannot finish downloading.
+          generation: v2
           scope: tests
           revision: ${{ hashFiles('pyproject.toml', 'uv.lock') }}
 

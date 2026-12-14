@@ -1,6 +1,9 @@
 name: Restore uv source cache
 description: Reuse compatible source builds across dependency updates
 inputs:
+  generation:
+    description: Cache generation shared by the publisher and consumers
+    default: v1
   scope:
     description: Prefer caches from this workflow
     required: true
@@ -17,6 +20,8 @@ runs:
     - name: Identify the build environment
       id: build
       shell: bash
+      env:
+        UV_SOURCE_CACHE_GENERATION: ${{ inputs.generation }}
       run: |
         rust_fingerprint() {
           if command -v rustc >/dev/null; then
@@ -41,7 +46,8 @@ runs:
         PY
         }
         build=$(fingerprint | sha256sum | cut -d ' ' -f 1)
-        printf 'prefix=ypm-uv-source-v1-%s-%s-py312-%s-\n' "$RUNNER_OS" "$RUNNER_ARCH" "$build" >> "$GITHUB_OUTPUT"
+        printf 'prefix=ypm-uv-source-%s-%s-%s-py312-%s-\n' \
+          "$UV_SOURCE_CACHE_GENERATION" "$RUNNER_OS" "$RUNNER_ARCH" "$build" >> "$GITHUB_OUTPUT"
         cache_dir="$RUNNER_TEMP/ypm-uv-source-cache"
         printf 'UV_CACHE_DIR=%s\n' "$cache_dir" >> "$GITHUB_ENV"
         printf 'path=%s\n' "$cache_dir" >> "$GITHUB_OUTPUT"
