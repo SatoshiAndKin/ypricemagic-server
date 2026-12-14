@@ -7,6 +7,7 @@ on:
       - pyproject.toml
       - uv.lock
       - ".github/scripts/install-python-ci-dependencies.sh"
+      - scripts/shallow-git/git
       - ".github/actions/uv-source-cache/**"
       - ".github/workflows/warm-python-ci-cache.yml"
   workflow_dispatch:
