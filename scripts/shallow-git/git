@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# uv asks for an exact commit but fetches its ancestry. dank_mids has a large
+# history, and its wheel uses a static version and the pinned checkout.
+if [[ $# == 5 && "$1" == fetch && "$2" == --force && "$3" == --update-head-ok &&
+    "$4" == https://github.com/SatoshiAndKin/dank_mids.git &&
+    "$5" =~ ^\+([0-9a-f]{40}):refs/commit/([0-9a-f]{40})$ &&
+    "${BASH_REMATCH[1]}" == "${BASH_REMATCH[2]}" ]]; then
+  commit="${BASH_REMATCH[1]}"
+  if /usr/bin/git fetch --depth=1 "${@:2}"; then
+    # uv clones the cache locally. A shallow cache needs a branch ref for
+    # Git to carry the commit through that clone.
+    exec /usr/bin/git update-ref "refs/heads/uv-shallow-$commit" "$commit"
+  fi
+fi
+
+exec /usr/bin/git "$@"
