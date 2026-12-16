@@ -13,18 +13,18 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@sentry/svelte": "^11.23.0",
-    "svelte": "^5.60.0"
+    "@sentry/svelte": "^11.27.0",
+    "svelte": "^5.61.0"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tsconfig/svelte": "^5.0.9",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
-    "jsdom": "^31.0.1",
-    "svelte-check": "^4.7.9",
-    "typescript": "^6.0.3",
-    "vite": "^8.4.1",
+    "jsdom": "^31.3.0",
+    "svelte-check": "^4.8.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
     "vitest": "^5.0.3"
   }
 }
