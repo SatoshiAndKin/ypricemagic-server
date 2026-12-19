@@ -11,6 +11,9 @@ updates:
       # setuptools<82 required: brownie/web3 depend on pkg_resources removed in 82+
       - dependency-name: setuptools
         versions: [">=82"]
+      # Keep the Python SDK on 2.x until the application and uv.lock move to 3 together.
+      - dependency-name: sentry-sdk
+        update-types: ["version-update:semver-major"]
     patterns:
       - '*'
     multi-ecosystem-group: weekly-dependencies
@@ -21,6 +24,10 @@ updates:
     multi-ecosystem-group: weekly-dependencies
   - package-ecosystem: npm
     directory: /frontend
+    ignore:
+      # svelte-check's peer range admits TypeScript 6, not 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     cooldown:
       default-days: 3
     patterns:
