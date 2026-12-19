@@ -5,7 +5,8 @@ multi-ecosystem-groups:
       interval: weekly
     open-pull-requests-limit: 1
 updates:
-  - package-ecosystem: pip
+  # Keep Python requirements and uv.lock updated in the same PR.
+  - package-ecosystem: uv
     directory: /
     ignore:
       # setuptools<82 required: brownie/web3 depend on pkg_resources removed in 82+
@@ -21,6 +22,10 @@ updates:
     multi-ecosystem-group: weekly-dependencies
   - package-ecosystem: npm
     directory: /frontend
+    ignore:
+      # svelte-check's peer range admits TypeScript 6, not 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     cooldown:
       default-days: 3
     patterns:
