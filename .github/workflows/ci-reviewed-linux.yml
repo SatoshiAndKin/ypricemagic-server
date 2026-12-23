@@ -118,7 +118,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run check
-      - run: npm test -- --run
+      - run: npm test -- --run --bail=1
       - name: Build and verify the Sentry release in the frontend bundle
         env:
           VITE_SENTRY_DSN: https://public@example.invalid/1
@@ -202,7 +202,7 @@ jobs:
         run: uv run --no-sync deptry .
 
       - name: Run tests with coverage
-        run: uv run --no-sync pytest
+        run: uv run --no-sync pytest -x
 
       - name: Keep source builds in the cache
         if: steps.uv-cache.outputs.cache-hit != 'true'
