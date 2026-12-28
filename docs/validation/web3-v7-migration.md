@@ -1,15 +1,24 @@
 # Web3 v7 immutable pricing stack
 
-The manifest and lock pin merged pricing master
-`e64d4282f4dfeca3b291f65790a6262ae3018965` (pricing PR #51). They directly pin merged dank-mids
+The current lock uses ypricemagic `4f39363e3dcecac82fb48962fca1be96b8dad1ee`, Dank Mids
+`9970c33b7f0a9031ea8d3bc10d6747c6eb0247ad`, Brownie `fba2d3c72c2e0cdb7636089bf5b6894382d67f3e` and evmspec
+`6b075d11b31d25ae85afb2867ac75be3657390fc`. It uses the owned-buffer cchecksum 0.4.6
+fork at `677d529145ed4429d7b4d9b753c268ad4029c0f1`, faster-eth-abi 5.2.32, faster-eth-utils
+5.3.30 and faster-hexbytes 1.3.10. The server pins the checksum fork at runtime.
+The evmspec build requests the same revision directly.
+
+## Original migration pins
+
+The original manifest and lock pinned pricing master
+`e64d4282f4dfeca3b291f65790a6262ae3018965` (pricing PR #51). They directly pinned dank-mids
 `33d64a962a2ff2a60f4ddb0d1d17e6b0fbbd89c0`, Brownie
 `7e529be8dfc1afa7bda2d6660c8a11c59a653a6e` and evmspec
 `31c8540a14228ca49c77c19d565a6aaee3d0079f`. Runtime overrides and isolated
 build constraints share cchecksum's owned-buffer revision
 `fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44`. Existing native dependency fixes
-and security overrides are retained. The 149-package lock resolves Web3 7.16.0.
+and security overrides are retained. The original 149-package lock resolved Web3 7.16.0.
 
-Pin eth-abi 5.2.30 and faster-eth-utils 5.3.28, the exact versions tested in the
+The original build used faster-eth-abi 5.2.30 and faster-eth-utils 5.3.28, the exact versions tested in the
 native pricing image. Newer isolated source builds require a conflicting checksum
 version. Matching the tested graph makes a fresh locked build reproducible.
 
