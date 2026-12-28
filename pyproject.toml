@@ -3,8 +3,8 @@ name = "ypricemagic-server"
 version = "0.14.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@867fee773aac436a1f1dc0ec1642418b8e61e219",
-    "ypricemagic @ git+https://github.com/SatoshiAndKin/ypricemagic.git@29e0c7c93fa6efe918ef24b72dbe3209f43bdf73",
+    "dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@23bdcf28abf5a19d55d741f5750a2599ab27fa88",
+    "ypricemagic @ git+https://github.com/SatoshiAndKin/ypricemagic.git@46cd6f9bc4fd0df0e33493187167dd1c450736cf",
     "fastapi",
     "uvicorn[standard]",
     "diskcache",

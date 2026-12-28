@@ -514,8 +514,8 @@ wheels = [
 
 [[package]]
 name = "dank-mids"
-version = "4.20.215"
-source = { git = "https://github.com/SatoshiAndKin/dank_mids.git?rev=867fee773aac436a1f1dc0ec1642418b8e61e219#867fee773aac436a1f1dc0ec1642418b8e61e219" }
+version = "4.20.216"
+source = { git = "https://github.com/SatoshiAndKin/dank_mids.git?rev=23bdcf28abf5a19d55d741f5750a2599ab27fa88#23bdcf28abf5a19d55d741f5750a2599ab27fa88" }
 dependencies = [
     { name = "aiofiles" },
     { name = "aiohttp" },
@@ -2276,8 +2276,8 @@ wheels = [
 
 [[package]]
 name = "ypricemagic"
-version = "0.0.1.dev1585"
-source = { git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=29e0c7c93fa6efe918ef24b72dbe3209f43bdf73#29e0c7c93fa6efe918ef24b72dbe3209f43bdf73" }
+version = "0.0.1.dev1633"
+source = { git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=46cd6f9bc4fd0df0e33493187167dd1c450736cf#46cd6f9bc4fd0df0e33493187167dd1c450736cf" }
 dependencies = [
     { name = "aiosqlite" },
     { name = "asyncpg" },
@@ -2339,7 +2339,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiohttp", marker = "extra == 'dev'" },
-    { name = "dank-mids", git = "https://github.com/SatoshiAndKin/dank_mids.git?rev=867fee773aac436a1f1dc0ec1642418b8e61e219" },
+    { name = "dank-mids", git = "https://github.com/SatoshiAndKin/dank_mids.git?rev=23bdcf28abf5a19d55d741f5750a2599ab27fa88" },
     { name = "deptry", marker = "extra == 'dev'" },
     { name = "diskcache" },
     { name = "fastapi" },
@@ -2359,6 +2359,6 @@ requires-dist = [
     { name = "urllib3", specifier = ">=2.8.0,<3" },
     { name = "uvicorn", extras = ["standard"] },
     { name = "vulture", marker = "extra == 'dev'" },
-    { name = "ypricemagic", git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=29e0c7c93fa6efe918ef24b72dbe3209f43bdf73" },
+    { name = "ypricemagic", git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=46cd6f9bc4fd0df0e33493187167dd1c450736cf" },
 ]
 provides-extras = ["dev"]
