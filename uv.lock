@@ -11,11 +11,11 @@ exclude-newer-span = "P3D"
 overrides = [
     { name = "aiohttp", specifier = ">=3.14.5,<4" },
     { name = "cbor2", specifier = ">=5.9.0,<6" },
-    { name = "cchecksum", git = "https://github.com/SatoshiAndKin/cchecksum.git?rev=fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44" },
+    { name = "cchecksum", git = "https://github.com/SatoshiAndKin/cchecksum.git?rev=db250015a3592de0fb709cc1d8089b21cd9afb6b" },
     { name = "certifi", specifier = ">=2026.10.19" },
     { name = "ez-a-sync", git = "https://github.com/SatoshiAndKin/ez-a-sync.git?rev=5e904b27249000b918a0f0662df9abdfda103fdd" },
-    { name = "faster-eth-abi", git = "https://github.com/SatoshiAndKin/faster-eth-abi.git?rev=104e73f3e3ce9136c0be0080795b4fd94a386a96" },
-    { name = "faster-eth-utils", specifier = "==5.3.30" },
+    { name = "faster-eth-abi", git = "https://github.com/SatoshiAndKin/faster-eth-abi.git?rev=52bc2ce2157f37fdfcecce03d9c274966a88cf59" },
+    { name = "faster-eth-utils", git = "https://github.com/SatoshiAndKin/faster-eth-utils.git?rev=ad11b34f63b75347eb540e2da4e81c6762146f9b" },
     { name = "idna", specifier = ">=3.20,<4" },
     { name = "multidict", specifier = ">=6.9.1,<8" },
     { name = "opentelemetry-api", specifier = ">=1.45.1,<2" },
@@ -34,8 +34,8 @@ overrides = [
     { name = "yarl", specifier = ">=1.25.1,<2" },
 ]
 build-constraints = [
-    { name = "cchecksum", git = "https://github.com/SatoshiAndKin/cchecksum.git?rev=fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44" },
-    { name = "evmspec", git = "https://github.com/SatoshiAndKin/evmspec.git?rev=39f5ab5579f28d1eb95259b38d07feddd258fe5e" },
+    { name = "cchecksum", git = "https://github.com/SatoshiAndKin/cchecksum.git?rev=db250015a3592de0fb709cc1d8089b21cd9afb6b" },
+    { name = "evmspec", git = "https://github.com/SatoshiAndKin/evmspec.git?rev=6d3ccd63e47a628048f59af1d96707ca348dac2d" },
 ]
 
 [[package]]
@@ -324,12 +324,10 @@ wheels = [
 
 [[package]]
 name = "cchecksum"
-version = "0.4.4+ownedbuffer1"
-source = { git = "https://github.com/SatoshiAndKin/cchecksum.git?rev=fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44#fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44" }
+version = "0.6.0"
+source = { git = "https://github.com/SatoshiAndKin/cchecksum.git?rev=db250015a3592de0fb709cc1d8089b21cd9afb6b#db250015a3592de0fb709cc1d8089b21cd9afb6b" }
 dependencies = [
-    { name = "eth-hash" },
     { name = "eth-typing" },
-    { name = "safe-pysha3" },
 ]
 
 [[package]]
@@ -515,7 +513,7 @@ wheels = [
 [[package]]
 name = "dank-mids"
 version = "4.20.216"
-source = { git = "https://github.com/SatoshiAndKin/dank_mids.git?rev=af682ea183e390c6e9d8ef3da36b380bab61b318#af682ea183e390c6e9d8ef3da36b380bab61b318" }
+source = { git = "https://github.com/SatoshiAndKin/dank_mids.git?rev=b0ea2eee89439325c1ed0ab5b52d9dc06863d6a4#b0ea2eee89439325c1ed0ab5b52d9dc06863d6a4" }
 dependencies = [
     { name = "aiofiles" },
     { name = "aiohttp" },
@@ -643,7 +641,7 @@ wheels = [
 [[package]]
 name = "eth-brownie"
 version = "1.22.2"
-source = { git = "https://github.com/SatoshiAndKin/brownie.git?rev=30b596442b61b70ea2a059694a8317ef10369062#30b596442b61b70ea2a059694a8317ef10369062" }
+source = { git = "https://github.com/SatoshiAndKin/brownie.git?rev=87083f05384be4412d81f2cbdb5fee9d78497af7#87083f05384be4412d81f2cbdb5fee9d78497af7" }
 dependencies = [
     { name = "aiohappyeyeballs" },
     { name = "aiohttp" },
@@ -730,7 +728,7 @@ dependencies = [
 [[package]]
 name = "eth-event"
 version = "1.4.10"
-source = { git = "https://github.com/SatoshiAndKin/eth-event.git?rev=eb95ab6a51155dbdadfd0beb14587187d97110d2#eb95ab6a51155dbdadfd0beb14587187d97110d2" }
+source = { git = "https://github.com/SatoshiAndKin/eth-event.git?rev=535391219ab98ce1e89630530ac5c684d4f74234#535391219ab98ce1e89630530ac5c684d4f74234" }
 dependencies = [
     { name = "eth-hash", extra = ["pycryptodome"] },
     { name = "faster-eth-abi" },
@@ -849,7 +847,7 @@ wheels = [
 [[package]]
 name = "evmspec"
 version = "0.5.2"
-source = { git = "https://github.com/SatoshiAndKin/evmspec.git?rev=39f5ab5579f28d1eb95259b38d07feddd258fe5e#39f5ab5579f28d1eb95259b38d07feddd258fe5e" }
+source = { git = "https://github.com/SatoshiAndKin/evmspec.git?rev=6d3ccd63e47a628048f59af1d96707ca348dac2d#6d3ccd63e47a628048f59af1d96707ca348dac2d" }
 dependencies = [
     { name = "cachetools" },
     { name = "cchecksum" },
@@ -903,8 +901,8 @@ wheels = [
 
 [[package]]
 name = "faster-eth-abi"
-version = "5.2.31"
-source = { git = "https://github.com/SatoshiAndKin/faster-eth-abi.git?rev=104e73f3e3ce9136c0be0080795b4fd94a386a96#104e73f3e3ce9136c0be0080795b4fd94a386a96" }
+version = "5.2.32"
+source = { git = "https://github.com/SatoshiAndKin/faster-eth-abi.git?rev=52bc2ce2157f37fdfcecce03d9c274966a88cf59#52bc2ce2157f37fdfcecce03d9c274966a88cf59" }
 dependencies = [
     { name = "cchecksum" },
     { name = "eth-abi" },
@@ -916,8 +914,8 @@ dependencies = [
 
 [[package]]
 name = "faster-eth-utils"
-version = "5.3.30"
-source = { registry = "https://pypi.org/simple" }
+version = "5.3.31"
+source = { git = "https://github.com/SatoshiAndKin/faster-eth-utils.git?rev=ad11b34f63b75347eb540e2da4e81c6762146f9b#ad11b34f63b75347eb540e2da4e81c6762146f9b" }
 dependencies = [
     { name = "cchecksum" },
     { name = "cytoolz", marker = "implementation_name == 'cpython'" },
@@ -926,45 +924,18 @@ dependencies = [
     { name = "eth-utils" },
     { name = "mypy-extensions" },
     { name = "pydantic" },
+    { name = "safe-pysha3" },
     { name = "toolz", marker = "implementation_name == 'pypy'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/58/27/7e28d4624f44f7a210ff6c482db1f30c1a4ac4e62f07a423a12fd2cb39a1/faster_eth_utils-5.3.30.tar.gz", hash = "sha256:71ead9e01110c832866e688acba02eaa488c1cbe47cbae160c1671632e2196b1", size = 133726, upload-time = "2026-10-26T20:52:06.942Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/3c/6e/4b6902fd77a3c76cccbbb1332618c7733b7177baed4b34415ce9e4fa996a/faster_eth_utils-5.3.30-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:a77b38645020e991e06031b908db7ca0b8e8ddc8be34c98ce22430ff2faaa4b4", size = 465148, upload-time = "2026-10-26T20:51:25.139Z" },
-    { url = "https://files.pythonhosted.org/packages/0e/83/b6f34e70a0f73c6af0a063fb944a437c1b0871b08fc15d683fd6778a0bd2/faster_eth_utils-5.3.30-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:5503dff60be1629ca7fd99f1a1d28c255d5214eddffbcf33c0df94d69aa66440", size = 461299, upload-time = "2026-10-26T20:51:34.16Z" },
-    { url = "https://files.pythonhosted.org/packages/79/76/ed9974ab622fe166b2ca365118df30901c662168c74b22cba3e9c87a7580/faster_eth_utils-5.3.30-cp312-cp312-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:41dfb30e412792a70b4f10bdfcd3feec415c647aa3e5be1515591f46e80898a1", size = 719334, upload-time = "2026-10-26T20:50:01.653Z" },
-    { url = "https://files.pythonhosted.org/packages/c8/59/ddc79d6204688acd7b0ce801262058ed3b1de1bfaff9ec5d91b2ee55bfd7/faster_eth_utils-5.3.30-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:46ca9a9abe21d82b04317bc37d4ca45bcd1ff6326c49a64adf3edc2b8c7d83fe", size = 686744, upload-time = "2026-10-26T20:50:10.51Z" },
-    { url = "https://files.pythonhosted.org/packages/74/21/50e2ac8cd6407480339b64079bb1393e075326791404ff0439672f24dc4c/faster_eth_utils-5.3.30-cp312-cp312-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:cab808f3bd86c5278aee8f40b8477fb196f9fd6a6aceae480655ee2b14deda0b", size = 694325, upload-time = "2026-10-26T20:50:38.263Z" },
-    { url = "https://files.pythonhosted.org/packages/9a/fd/77401b0915db89e337823b3ba6e72a4cddbd73e378f17a542cb43f1526d7/faster_eth_utils-5.3.30-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:1284e85074a2c8da0ca966cb52294b8db1d08b431acffd77571038ae5af723a4", size = 734228, upload-time = "2026-10-26T20:50:20.041Z" },
-    { url = "https://files.pythonhosted.org/packages/cd/e5/f1c423f16c7e86c2f9183a09e0410f608cbc2c1682b004fe08ec442ed8dd/faster_eth_utils-5.3.30-cp312-cp312-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:42c0ff9870a3ae01fb5999e7c4f467f2fe625132124323fce89b588c739b34ff", size = 731435, upload-time = "2026-10-26T20:50:28.949Z" },
-    { url = "https://files.pythonhosted.org/packages/e5/6d/06a3d156314ce95155085282be9fc8398c1842c04743ed7efee3c0558131/faster_eth_utils-5.3.30-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:16e1bef4bf099647de8bf641efac48a8654d20970af697f6aa4d42fa0ac0a193", size = 699072, upload-time = "2026-10-26T20:49:52.526Z" },
-    { url = "https://files.pythonhosted.org/packages/83/ee/360d3e926a4e97b82b3cfee522d8ec5cc61b3f75d792758ff5fead1836ab/faster_eth_utils-5.3.30-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:f7a2a5380d45242f46e3eb381576c958993f6c23ebdf7e12e4ed9ed6340e7703", size = 679093, upload-time = "2026-10-26T20:50:56.477Z" },
-    { url = "https://files.pythonhosted.org/packages/e0/ac/e39d3899f98076deac7d72696bc0ec677f8c426d17ec343666dfe50653b3/faster_eth_utils-5.3.30-cp312-cp312-musllinux_1_2_armv7l.whl", hash = "sha256:3f56e089562d89bdb26eb6145ef353e2b94765a3c77d9c28cfa53e24421c000d", size = 703381, upload-time = "2026-10-26T20:51:15.865Z" },
-    { url = "https://files.pythonhosted.org/packages/b0/3a/77debacaec21f50781e93878dcc251c1791e2e33e765ea253eac838b9948/faster_eth_utils-5.3.30-cp312-cp312-musllinux_1_2_i686.whl", hash = "sha256:fab823417e9ab570d1b08fdf5f8da90f2681b9e41a6be674f75bc0fbc4c42990", size = 716122, upload-time = "2026-10-26T20:51:05.704Z" },
-    { url = "https://files.pythonhosted.org/packages/4b/50/df89d7b9973c2e6e445d4cb0da7cc76a98210c980ded4e1d71709a809942/faster_eth_utils-5.3.30-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:8eebac1e9f37ac96bf73d5a9c885b4f629e8d9681132bd2cb698034601b81b4d", size = 695576, upload-time = "2026-10-26T20:50:47.084Z" },
-    { url = "https://files.pythonhosted.org/packages/d6/4a/4b5769c12ac226f3dacfc756cf3622d459a93de557170a29f07ff856f106/faster_eth_utils-5.3.30-cp312-cp312-win32.whl", hash = "sha256:d62e44334e6be5ceb48a2a51950b362c60a14c0975167179e23ebee8f6334a7e", size = 330436, upload-time = "2026-10-26T20:52:00.431Z" },
-    { url = "https://files.pythonhosted.org/packages/22/d0/d42268ba2e00bea6b8eb0007eeb629eed89d827d1bef5b732a417bb9fa06/faster_eth_utils-5.3.30-cp312-cp312-win_amd64.whl", hash = "sha256:0d31ca0ea02a053ffe4925c2f3bd7c402c039cfd04588b11a714331ff3cc1d67", size = 365000, upload-time = "2026-10-26T20:51:42.821Z" },
-    { url = "https://files.pythonhosted.org/packages/59/55/4fbbd8f4283781e235337f66ac7eddaef9c9447c4e2ad8e97d9c5739f4d5/faster_eth_utils-5.3.30-cp312-cp312-win_arm64.whl", hash = "sha256:b17b1f979dceeabec5c4b49be8caaffea120c4fa6e8b0e98b4beb14218598b5d", size = 342672, upload-time = "2026-10-26T20:51:51.558Z" },
 ]
 
 [[package]]
 name = "faster-hexbytes"
-version = "1.3.8"
-source = { registry = "https://pypi.org/simple" }
+version = "1.3.10"
+source = { git = "https://github.com/SatoshiAndKin/faster-hexbytes.git?rev=05566f64f6e5f77534299787b50a71d0ce2c3afd#05566f64f6e5f77534299787b50a71d0ce2c3afd" }
 dependencies = [
     { name = "hexbytes" },
     { name = "mypy-extensions" },
     { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/76/9c/4d7ca77b26bc4cc32187a349d245424aba6b7e4634a44a455e2fe268e366/faster_hexbytes-1.3.8.tar.gz", hash = "sha256:58728c5e5b57479234c6910f862c16ef8ca73b0535e6bdb4e560f11164c9e978", size = 14028, upload-time = "2026-05-24T22:35:28.929Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c2/25/248b386eb80d279f108c23f3a880faa6b13ef3ff5c648dd9856f83ec0639/faster_hexbytes-1.3.8-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:bf3d624e453626c3d75a338f7ed1b0231810a3e1c6e7852a7485a29052703e36", size = 82330, upload-time = "2026-05-24T22:35:13.355Z" },
-    { url = "https://files.pythonhosted.org/packages/7c/5e/60d45b292449dac60e8abfecf25c4dc9557bb442701887a28833bba8dcb6/faster_hexbytes-1.3.8-cp312-cp312-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:4baf3b246770e03f8fb41dece775b336e8afae6299850c6347ba4f10545398e8", size = 158651, upload-time = "2026-05-24T22:34:53.284Z" },
-    { url = "https://files.pythonhosted.org/packages/a4/76/2bd87d03786978a87678dd69d6357daf11fe0be363731a4293e4848bdbb7/faster_hexbytes-1.3.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4660c81c60587fb7f0d901f0be74c5534fffca5cf03a5d944756c1d290d6268b", size = 153077, upload-time = "2026-05-24T22:34:46.461Z" },
-    { url = "https://files.pythonhosted.org/packages/7a/33/640eca102a6dfce063966e3c352063e449052dbf327b1f5768173aa2c159/faster_hexbytes-1.3.8-cp312-cp312-musllinux_1_2_i686.whl", hash = "sha256:ea1232f637e4e60946efc1cd42fb350e705dc14c10f4275816b77f23d22f9636", size = 159993, upload-time = "2026-05-24T22:35:07.169Z" },
-    { url = "https://files.pythonhosted.org/packages/e1/fc/adb5ea0c60b94b870edca275a946b907700bca823436e2928b5c8a68622e/faster_hexbytes-1.3.8-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:bf5c692c019037dbe0b789e8c3cbe8c3af3d2a306e188ee2487461afb285a552", size = 153369, upload-time = "2026-05-24T22:35:00.584Z" },
-    { url = "https://files.pythonhosted.org/packages/d9/e5/2e2d8fdc7b0620ce40b7da51579a835073fefb4236c29af2c4f4239e2de7/faster_hexbytes-1.3.8-cp312-cp312-win32.whl", hash = "sha256:4a7dd69752915acf0e8d46cba26adffc8483cfdead54829dee0b89c8ba9dfa40", size = 49516, upload-time = "2026-05-24T22:35:24.679Z" },
-    { url = "https://files.pythonhosted.org/packages/04/cf/44ed43bc0a385b266381c2096ad246bdc5733a613c30aa54675f7a007a50/faster_hexbytes-1.3.8-cp312-cp312-win_amd64.whl", hash = "sha256:1cfd489c082ec9fad3503d4480cce72c0799039731e9fa94a42f02b0b95ae971", size = 53721, upload-time = "2026-05-24T22:35:18.859Z" },
 ]
 
 [[package]]
@@ -2261,8 +2232,8 @@ wheels = [
 
 [[package]]
 name = "ypricemagic"
-version = "0.0.1.dev1633"
-source = { git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=828acb6b1dc0963fba9595b7acfd47eb5e9f9ffa#828acb6b1dc0963fba9595b7acfd47eb5e9f9ffa" }
+version = "0.0.1.dev1635"
+source = { git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=07f627eb1ed9535f9163f885508c1021ddc7c037#07f627eb1ed9535f9163f885508c1021ddc7c037" }
 dependencies = [
     { name = "aiosqlite" },
     { name = "asyncpg" },
@@ -2324,7 +2295,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiohttp", marker = "extra == 'dev'" },
-    { name = "dank-mids", git = "https://github.com/SatoshiAndKin/dank_mids.git?rev=af682ea183e390c6e9d8ef3da36b380bab61b318" },
+    { name = "dank-mids", git = "https://github.com/SatoshiAndKin/dank_mids.git?rev=b0ea2eee89439325c1ed0ab5b52d9dc06863d6a4" },
     { name = "deptry", marker = "extra == 'dev'" },
     { name = "diskcache" },
     { name = "fastapi" },
@@ -2344,6 +2315,6 @@ requires-dist = [
     { name = "urllib3", specifier = ">=2.8.0,<3" },
     { name = "uvicorn", extras = ["standard"] },
     { name = "vulture", marker = "extra == 'dev'" },
-    { name = "ypricemagic", git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=828acb6b1dc0963fba9595b7acfd47eb5e9f9ffa" },
+    { name = "ypricemagic", git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=07f627eb1ed9535f9163f885508c1021ddc7c037" },
 ]
 provides-extras = ["dev"]

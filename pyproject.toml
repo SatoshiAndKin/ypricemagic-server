@@ -3,8 +3,8 @@ name = "ypricemagic-server"
 version = "0.14.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@af682ea183e390c6e9d8ef3da36b380bab61b318",
-    "ypricemagic @ git+https://github.com/SatoshiAndKin/ypricemagic.git@828acb6b1dc0963fba9595b7acfd47eb5e9f9ffa",
+    "dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@b0ea2eee89439325c1ed0ab5b52d9dc06863d6a4",
+    "ypricemagic @ git+https://github.com/SatoshiAndKin/ypricemagic.git@07f627eb1ed9535f9163f885508c1021ddc7c037",
     "fastapi",
     "uvicorn[standard]",
     "diskcache",
@@ -36,8 +36,8 @@ exclude-newer = "3 days"
 prerelease = "allow"
 # Use the same checksum and schema sources in isolated builds.
 build-constraint-dependencies = [
-    "cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44",
-    "evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@39f5ab5579f28d1eb95259b38d07feddd258fe5e",
+    "cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@db250015a3592de0fb709cc1d8089b21cd9afb6b",
+    "evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@6d3ccd63e47a628048f59af1d96707ca348dac2d",
 ]
 override-dependencies = [
     # Distrust the compromised eMudhra CA chains despite Brownie's frozen pin.
@@ -55,9 +55,9 @@ override-dependencies = [
     "pytest>=8.0",
     "pytest-xdist>=3.0",
     "pytest-forked>=1.6",
-    "cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44",
-    "faster-eth-abi @ git+https://github.com/SatoshiAndKin/faster-eth-abi.git@104e73f3e3ce9136c0be0080795b4fd94a386a96",
-    "faster-eth-utils==5.3.30",
+    "cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@db250015a3592de0fb709cc1d8089b21cd9afb6b",
+    "faster-eth-abi @ git+https://github.com/SatoshiAndKin/faster-eth-abi.git@52bc2ce2157f37fdfcecce03d9c274966a88cf59",
+    "faster-eth-utils @ git+https://github.com/SatoshiAndKin/faster-eth-utils.git@ad11b34f63b75347eb540e2da4e81c6762146f9b",
     "protobuf>=6.33.5,<7",
     "ujson>=5.12.0",
     "urllib3>=2.8.0,<3",
