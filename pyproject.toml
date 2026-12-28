@@ -3,8 +3,8 @@ name = "ypricemagic-server"
 version = "0.14.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@867fee773aac436a1f1dc0ec1642418b8e61e219",
-    "ypricemagic @ git+https://github.com/SatoshiAndKin/ypricemagic.git@29e0c7c93fa6efe918ef24b72dbe3209f43bdf73",
+    "dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@af682ea183e390c6e9d8ef3da36b380bab61b318",
+    "ypricemagic @ git+https://github.com/SatoshiAndKin/ypricemagic.git@828acb6b1dc0963fba9595b7acfd47eb5e9f9ffa",
     "fastapi",
     "uvicorn[standard]",
     "diskcache",
@@ -24,7 +24,7 @@ dev = [
     "pytest-cov",
     "pytest-randomly",
     "httpx>=0.29.0,<1.0",
-    "mypy",
+    "mypy==2.5.0",
     "ruff",
     "deptry",
     "vulture",
@@ -34,10 +34,10 @@ dev = [
 [tool.uv]
 exclude-newer = "3 days"
 prerelease = "allow"
-# Allow old Brownie/ABI build pins and dank-mids' nested Git source in isolation.
+# Use the same checksum and schema sources in isolated builds.
 build-constraint-dependencies = [
     "cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44",
-    "evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@ffd7e2cc096bbfa79dd15d0f0ee0c65f0382c303",
+    "evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@39f5ab5579f28d1eb95259b38d07feddd258fe5e",
 ]
 override-dependencies = [
     # Distrust the compromised eMudhra CA chains despite Brownie's frozen pin.
@@ -56,7 +56,7 @@ override-dependencies = [
     "pytest-xdist>=3.0",
     "pytest-forked>=1.6",
     "cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44",
-    "faster-eth-abi==5.2.32",
+    "faster-eth-abi @ git+https://github.com/SatoshiAndKin/faster-eth-abi.git@104e73f3e3ce9136c0be0080795b4fd94a386a96",
     "faster-eth-utils==5.3.30",
     "protobuf>=6.33.5,<7",
     "ujson>=5.12.0",
