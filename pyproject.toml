@@ -4,7 +4,7 @@ version = "0.14.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@b0ea2eee89439325c1ed0ab5b52d9dc06863d6a4",
-    "ypricemagic @ git+https://github.com/SatoshiAndKin/ypricemagic.git@07f627eb1ed9535f9163f885508c1021ddc7c037",
+    "ypricemagic @ git+https://github.com/SatoshiAndKin/ypricemagic.git@7e980850e668250dadffa52c127a09f5255b01a0",
     "fastapi",
     "uvicorn[standard]",
     "diskcache",
@@ -59,9 +59,9 @@ override-dependencies = [
     "faster-eth-abi @ git+https://github.com/SatoshiAndKin/faster-eth-abi.git@52bc2ce2157f37fdfcecce03d9c274966a88cf59",
     "faster-eth-utils @ git+https://github.com/SatoshiAndKin/faster-eth-utils.git@ad11b34f63b75347eb540e2da4e81c6762146f9b",
     "protobuf>=6.33.5,<7",
-    "ujson>=5.12.0",
+    "ujson>=6.1.0",
     "urllib3>=2.8.0,<3",
-    "multidict>=6.9.1,<8",
+    "multidict>=6.9.1,<7",
     "opentelemetry-api>=1.45.1,<2",
     "virtualenv>=21.14.9",
     "yarl>=1.25.1,<2",

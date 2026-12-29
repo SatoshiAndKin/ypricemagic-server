@@ -12,7 +12,8 @@ jobs:
     runs-on:
       group: ski-ci-public-tests
       labels: ski-kvm-public-tests-large
-    timeout-minutes: 20
+    # Cold native builds take nearly 20 minutes before cache export and smoke tests.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with:
