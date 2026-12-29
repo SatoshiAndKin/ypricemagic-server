@@ -20,4 +20,4 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: SatoshiAndKin/ypricemagic-server/.github/workflows/pr-review-reviewed-linux.yml@4d9a51c55c845f3e8c731bae29fb2443126221f8
+    uses: SatoshiAndKin/ypricemagic-server/.github/workflows/pr-review-reviewed-linux.yml@3d56a15d3af67afe5d94c23b1e3827469527b371
