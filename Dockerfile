@@ -33,11 +33,12 @@ COPY --from=rust-toolchain /usr/local/rustup /usr/local/rustup
 COPY pyproject.toml uv.lock ./
 COPY scripts/shallow-git/git /opt/ypm-shallow-git/git
 
-# Cache the locked native build dependencies before building ypricemagic.
-# This keeps its isolated build from waiting on the concurrent ez-a-sync build.
+# Build eth-event before Brownie and Brownie before ypricemagic.
+# Each isolated build reuses the locked native wheels from the preceding sync.
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=cache,target=/usr/local/cargo/registry \
     export PATH="/opt/ypm-shallow-git:$PATH" \
+    && uv sync --locked --no-install-project --no-install-package ypricemagic --no-install-package eth-brownie \
     && uv sync --locked --no-install-project --no-install-package ypricemagic \
     && uv sync --locked --no-install-project
 
