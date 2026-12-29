@@ -7,6 +7,8 @@ multi-ecosystem-groups:
 updates:
   # Keep Python requirements and uv.lock updated in the same PR.
   - package-ecosystem: uv
+    cooldown:
+      default-days: 3
     directory: /
     ignore:
       # setuptools<82 required: brownie/web3 depend on pkg_resources removed in 82+
@@ -16,6 +18,8 @@ updates:
       - '*'
     multi-ecosystem-group: weekly-dependencies
   - package-ecosystem: docker
+    cooldown:
+      default-days: 3
     directory: /
     patterns:
       - '*'
