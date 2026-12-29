@@ -7,6 +7,8 @@ multi-ecosystem-groups:
 updates:
   # Keep Python requirements and uv.lock updated in the same PR.
   - package-ecosystem: uv
+    cooldown:
+      default-days: 3
     directory: /
     ignore:
       # setuptools<82 required: brownie/web3 depend on pkg_resources removed in 82+
@@ -16,6 +18,8 @@ updates:
       - '*'
     multi-ecosystem-group: weekly-dependencies
   - package-ecosystem: docker
+    cooldown:
+      default-days: 3
     directory: /
     patterns:
       - '*'
@@ -42,6 +46,9 @@ updates:
     multi-ecosystem-group: weekly-dependencies
   - package-ecosystem: github-actions
     directory: /
+    ignore:
+      # The runner group must approve each updater commit before we change the pin.
+      - dependency-name: SatoshiAndKin/ypricemagic-server/.github/workflows/update-ypricemagic-reviewed-linux.yml
     cooldown:
       default-days: 3
     patterns:
