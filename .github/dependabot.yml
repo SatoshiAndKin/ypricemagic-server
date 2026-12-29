@@ -11,6 +11,8 @@ updates:
       default-days: 3
     directory: /
     ignore:
+      # update-ypricemagic.yml owns this Git pin. Dependabot tries to resolve it from PyPI.
+      - dependency-name: ypricemagic
       # setuptools<82 required: brownie/web3 depend on pkg_resources removed in 82+
       - dependency-name: setuptools
         versions: [">=82"]
