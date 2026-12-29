@@ -46,6 +46,9 @@ updates:
     multi-ecosystem-group: weekly-dependencies
   - package-ecosystem: github-actions
     directory: /
+    ignore:
+      # The runner group must approve each updater commit before we change the pin.
+      - dependency-name: SatoshiAndKin/ypricemagic-server/.github/workflows/update-ypricemagic-reviewed-linux.yml
     cooldown:
       default-days: 3
     patterns:
