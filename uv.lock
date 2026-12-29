@@ -294,8 +294,8 @@ wheels = [
 
 [[package]]
 name = "cachebox"
-version = "5.2.3"
-source = { git = "https://github.com/SatoshiAndKin/cachebox.git?rev=10be25afe46afb32c8135db4d1b8e2d94431b9c1#10be25afe46afb32c8135db4d1b8e2d94431b9c1" }
+version = "6.2.12"
+source = { git = "https://github.com/SatoshiAndKin/cachebox.git?rev=89739acbe36e13bbe7b93ddd2c4c91c2715c232f#89739acbe36e13bbe7b93ddd2c4c91c2715c232f" }
 
 [[package]]
 name = "cachetools"
@@ -641,7 +641,7 @@ wheels = [
 [[package]]
 name = "eth-brownie"
 version = "1.22.2"
-source = { git = "https://github.com/SatoshiAndKin/brownie.git?rev=87083f05384be4412d81f2cbdb5fee9d78497af7#87083f05384be4412d81f2cbdb5fee9d78497af7" }
+source = { git = "https://github.com/SatoshiAndKin/brownie.git?rev=2db7c61834f46f3ebb5c8db50d2462c6251981f8#2db7c61834f46f3ebb5c8db50d2462c6251981f8" }
 dependencies = [
     { name = "aiohappyeyeballs" },
     { name = "aiohttp" },
@@ -2232,8 +2232,8 @@ wheels = [
 
 [[package]]
 name = "ypricemagic"
-version = "0.0.1.dev1635"
-source = { git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=07f627eb1ed9535f9163f885508c1021ddc7c037#07f627eb1ed9535f9163f885508c1021ddc7c037" }
+version = "0.0.1.dev1637"
+source = { git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=7e980850e668250dadffa52c127a09f5255b01a0#7e980850e668250dadffa52c127a09f5255b01a0" }
 dependencies = [
     { name = "aiosqlite" },
     { name = "asyncpg" },
@@ -2315,6 +2315,6 @@ requires-dist = [
     { name = "urllib3", specifier = ">=2.8.0,<3" },
     { name = "uvicorn", extras = ["standard"] },
     { name = "vulture", marker = "extra == 'dev'" },
-    { name = "ypricemagic", git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=07f627eb1ed9535f9163f885508c1021ddc7c037" },
+    { name = "ypricemagic", git = "https://github.com/SatoshiAndKin/ypricemagic.git?rev=7e980850e668250dadffa52c127a09f5255b01a0" },
 ]
 provides-extras = ["dev"]
