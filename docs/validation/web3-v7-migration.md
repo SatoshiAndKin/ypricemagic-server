@@ -1,11 +1,11 @@
 # Web3 v7 immutable pricing stack
 
-The current lock uses ypricemagic `4f39363e3dcecac82fb48962fca1be96b8dad1ee`, Dank Mids
+The subsequent migration used ypricemagic `4f39363e3dcecac82fb48962fca1be96b8dad1ee`, Dank Mids
 `9970c33b7f0a9031ea8d3bc10d6747c6eb0247ad`, Brownie `fba2d3c72c2e0cdb7636089bf5b6894382d67f3e` and evmspec
-`6b075d11b31d25ae85afb2867ac75be3657390fc`. It uses the owned-buffer cchecksum 0.4.6
+`6b075d11b31d25ae85afb2867ac75be3657390fc`. It used the owned-buffer cchecksum 0.4.6
 fork at `677d529145ed4429d7b4d9b753c268ad4029c0f1`, faster-eth-abi 5.2.32, faster-eth-utils
-5.3.30 and faster-hexbytes 1.3.10. The server pins the checksum fork at runtime.
-The evmspec build requests the same revision directly.
+5.3.30 and faster-hexbytes 1.3.10. That migration pinned the checksum fork at runtime.
+The evmspec build requested the same revision directly.
 
 ## Original migration pins
 

@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.13.16@sha256:492bbd8e3e2c99944a4c1d7b27710e89394d969552b744997797029223094c09 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 FROM rust:1.100.1-slim-bookworm AS rust-toolchain
 
@@ -33,11 +33,12 @@ COPY --from=rust-toolchain /usr/local/rustup /usr/local/rustup
 COPY pyproject.toml uv.lock ./
 COPY scripts/shallow-git/git /opt/ypm-shallow-git/git
 
-# Cache the locked native build dependencies before building ypricemagic.
-# This keeps its isolated build from waiting on the concurrent ez-a-sync build.
+# Build eth-event before Brownie and Brownie before ypricemagic.
+# Each isolated build reuses the locked native wheels from the preceding sync.
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=cache,target=/usr/local/cargo/registry \
     export PATH="/opt/ypm-shallow-git:$PATH" \
+    && uv sync --locked --no-install-project --no-install-package ypricemagic --no-install-package eth-brownie \
     && uv sync --locked --no-install-project --no-install-package ypricemagic \
     && uv sync --locked --no-install-project
 
