@@ -45,6 +45,7 @@ jobs:
           scan-ref: .
           format: sarif
           output: trivy-results.sarif
+          exit-code: 1
           trivyignores: .trivyignore.yaml
 
       - name: Upload Trivy results to GitHub Security
